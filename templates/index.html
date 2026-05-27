@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Laptop Price Predictor</title>
+</head>
+
+<body>
+
+<h2>Laptop Price Predictor</h2>
+
+<form action="/predict" method="post">
+
+    <!-- Company -->
+    <label>Brand</label>
+    <select name="company">
+        {% for c in companies %}
+        <option value="{{c}}">{{c}}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <!-- Type -->
+    <label>Type</label>
+    <select name="typename">
+        {% for t in typenames %}
+        <option value="{{t}}">{{t}}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <!-- RAM -->
+    <label>RAM</label>
+    <select name="ram">
+        {% for r in rams %}
+        <option value="{{r}}">{{r}}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <!-- OS -->
+    <label>Operating System</label>
+    <select name="opsys">
+        {% for o in opsys %}
+        <option value="{{o}}">{{o}}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <!-- CPU -->
+    <label>CPU</label>
+    <select name="cpu">
+        {% for c in cpus %}
+        <option value="{{c}}">{{c}}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <!-- GPU -->
+    <label>GPU</label>
+    <select name="gpu">
+        {% for g in gpus %}
+        <option value="{{g}}">{{g}}</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <!-- Inches -->
+    <label>Screen Size (inches)</label>
+    <input type="text" name="inches">
+    <br><br>
+
+    <!-- Weight -->
+    <label>Weight</label>
+    <input type="text" name="weight">
+    <br><br>
+
+    <!-- Touchscreen -->
+    <label>Touchscreen (0 or 1)</label>
+    <select name="touchscreen">
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+    </select>
+    <br><br>
+
+    <!-- IPS -->
+    <label>IPS (0 or 1)</label>
+    <select name="ips">
+        <option value="0">No</option>
+        <option value="1">Yes</option>
+    </select>
+    <br><br>
+
+    <!-- Resolution -->
+    <label>X Resolution</label>
+    <input type="text" name="x_res">
+    <br><br>
+
+    <label>Y Resolution</label>
+    <input type="text" name="y_res">
+    <br><br>
+
+    <!-- PPI -->
+    <label>PPI</label>
+    <input type="text" name="ppi">
+    <br><br>
+
+    <button type="submit">Predict Price</button>
+
+</form>
+
+<h3 id="result"></h3>
+
+</body>
+</html>
